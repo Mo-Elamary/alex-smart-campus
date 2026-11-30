@@ -45,7 +45,7 @@ Seven-member team, approved as an exception by the teaching assistant.
 
 ## Project report
 
-[Read the detailed project report](Alex_Smart_Campus_Project_Report.pdf) for the architecture, code locations, screenshots, technology choices, proposed presentation roles, and demonstration steps. The seven-member team has been approved as an exception.
+[Read the detailed project report](Alex_Smart_Campus_Project_Report.pdf) for the architecture, code locations, screenshots, technology choices, and proposed presentation roles. The seven-member team has been approved as an exception.
 
 ## Project layout
 
@@ -58,3 +58,4 @@ Seven-member team, approved as an exception by the teaching assistant.
 ## Validation
 
 Run `flutter analyze` and `flutter test`. The Android debug APK was built and schedule/profile editing and the airplane-mode schedule were tested on a phone. Live announcement editing and deletion can be demonstrated using the Firebase console.
+
