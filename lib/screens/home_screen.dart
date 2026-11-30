@@ -125,12 +125,16 @@ class _DashboardState extends State<Dashboard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(Icons.waves_rounded, color: Colors.white, size: 34),
+            Icon(
+              Icons.waves_rounded,
+              color: Theme.of(context).colorScheme.onPrimary,
+              size: 34,
+            ),
             const SizedBox(height: 20),
             Text(
               'YOUR CAMPUS COMPANION',
               style: TextStyle(
-                color: Colors.white.withValues(alpha: .85),
+                color: Theme.of(context).colorScheme.onPrimary,
                 letterSpacing: 1.5,
                 fontWeight: FontWeight.bold,
               ),
@@ -138,13 +142,15 @@ class _DashboardState extends State<Dashboard> {
             const SizedBox(height: 8),
             Text(
               'Hello, ${widget.user.email?.split('@').first ?? 'student'}',
-              style: Theme.of(context).textTheme.headlineSmall
-                  ?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                color: Theme.of(context).colorScheme.onPrimary,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Stay organized and connected at Alexandria University.',
-              style: TextStyle(color: Colors.white),
+              style: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
             ),
           ],
         ),

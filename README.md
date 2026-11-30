@@ -41,11 +41,11 @@ The schedule is local to the device, not synchronized across devices. Signing in
 
 Mohamed Elamary · Fahd Mohamed · Abdelrahman Hany · Abdallah Sameh · Ezz Eldin · Marawan Samy · Ziad Ahmed
 
-Seven-member team, subject to confirmation of the course exception.
+Seven-member team, approved as an exception by the teaching assistant.
 
 ## Project report
 
-[Read the detailed project report](Alex_Smart_Campus_Project_Report.pdf) for the architecture, code locations, screenshots, technology choices, proposed presentation roles, and demonstration steps. Student IDs and the seven-person exception are pending confirmation.
+[Read the detailed project report](Alex_Smart_Campus_Project_Report.pdf) for the architecture, code locations, screenshots, technology choices, proposed presentation roles, and demonstration steps. The seven-member team has been approved as an exception.
 
 ## Project layout
 
