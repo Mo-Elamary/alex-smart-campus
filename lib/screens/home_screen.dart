@@ -8,6 +8,8 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 
+import '../storage/schedule_storage.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,
@@ -354,7 +356,7 @@ class SchedulePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final box = Hive.box('schedules');
+    final box = Hive.box(ScheduleStorage.boxName);
     return ValueListenableBuilder(
       valueListenable: box.listenable(),
       builder: (context, Box b, _) {

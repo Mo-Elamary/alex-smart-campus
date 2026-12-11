@@ -7,7 +7,7 @@ A Flutter Android application for Alexandria University students. It combines a 
 - Email/password registration, sign-in and sign-out with Firebase Authentication.
 - Private Firestore profile with editable name and image URL; initials are shown when an image is unavailable.
 - Live announcements from Firebase Realtime Database.
-- Add, edit and delete classes offline using Hive. Classes are stored per signed-in account on the device.
+- Add, edit and delete classes offline using Hive. Schedules are encrypted on the device, and the app displays entries for the signed-in account.
 - Persistent light/dark preference using SharedPreferences.
 - Current Alexandria temperature and wind via Open-Meteo, with loading, failure and retry states.
 
@@ -35,7 +35,7 @@ In the Realtime Database console, add records under `announcements`, using a uni
 - Toggle dark mode, restart and confirm the preference is retained.
 - Observe weather loading and retry with internet disabled.
 
-The schedule is local to the device, not synchronized across devices. Signing in for the first time and using Firebase or weather require internet; the offline demonstration assumes a user has signed in previously and has not signed out.
+The schedule is encrypted and local to the device, not synchronized across devices. The encryption key is stored with platform secure storage; Android automatic backup is disabled. Uninstalling the app removes its local schedule and key, and moving to another device does not transfer them. Signing in for the first time and using Firebase or weather require internet; the offline demonstration assumes a user has signed in previously and has not signed out.
 
 ## Team
 
@@ -52,6 +52,7 @@ Seven-member team, approved as an exception by the teaching assistant.
 - `lib/main.dart`: application setup, authentication gate and theme persistence.
 - `lib/screens/auth_screen.dart`: registration and sign-in.
 - `lib/screens/home_screen.dart`: navigation, weather, schedule, announcements and profile.
+- `lib/storage/schedule_storage.dart`: encrypted Hive box, device-protected key, and migration from the earlier unencrypted schedule.
 - `firestore.rules` and `database.rules.json`: access rules for the Firebase services.
 - `test/`: model and schedule interaction tests.
 

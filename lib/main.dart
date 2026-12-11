@@ -6,13 +6,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'screens/auth_screen.dart';
 import 'screens/home_screen.dart';
+import 'storage/schedule_storage.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
-  await Hive.openBox('schedules');
   final prefs = await SharedPreferences.getInstance();
   try {
+    await ScheduleStorage.initialize();
     await Firebase.initializeApp();
     runApp(CampusApp(prefs: prefs));
   } catch (e) {
@@ -23,7 +24,7 @@ Future<void> main() async {
             child: Padding(
               padding: const EdgeInsets.all(24),
               child: Text(
-                'Firebase is not configured. Follow the setup instructions in README.md.\n\n$e',
+                'Unable to initialize secure storage or Firebase. Check the app setup and try again.\n\n$e',
               ),
             ),
           ),

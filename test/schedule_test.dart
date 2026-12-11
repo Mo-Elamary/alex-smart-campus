@@ -4,13 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:smart_campus/screens/home_screen.dart';
+import 'package:smart_campus/storage/schedule_storage.dart';
 
 void main() {
   late Directory dir;
   setUp(() async {
     dir = await Directory.systemTemp.createTemp('campus_test_');
     Hive.init(dir.path);
-    await Hive.openBox('schedules');
+    await Hive.openBox(ScheduleStorage.boxName);
   });
   tearDown(() async {
     await Hive.close();
